@@ -29,8 +29,8 @@ the methodology and, more usefully, what it killed.
 ## Four results worth the click
 
 **A performance rating is not a measurement of performance.** Racing Post
-Ratings correlate −0.88 with finishing position and are assigned after the
-race. The natural reframing — predict how far a horse will exceed its
+Ratings correlate −0.88 with finishing position within a race, on average,
+and are assigned after the race. The natural reframing — predict how far a horse will exceed its
 handicap mark, giving a continuous target instead of one bit per race —
 turns out to be 86% recoverable from finishing position, beaten lengths and
 field size alone. It is the result restated in pounds, not an easier problem.

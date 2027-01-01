@@ -111,8 +111,8 @@ def main():
         print(f"    highest official rating wins     {b:5.2f}%")
         print(f"    market favourite wins            {c:5.2f}%   <-- best")
     print("\n  -> the best-rated horse on prior form loses to the market")
-    print("     favourite in both race types, by a wide margin. Published")
-    print("     ratings carry no information the price has not absorbed.")
+    print("     favourite in both race types, by a wide margin. Simply")
+    print("     backing the top-rated horse adds nothing to the price.")
 
 
 if __name__ == "__main__":

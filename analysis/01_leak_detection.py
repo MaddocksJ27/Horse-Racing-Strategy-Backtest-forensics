@@ -34,7 +34,15 @@ def leak_a(df):
     x = df.dropna(subset=["rpr_n", "pos_n"])
     g = x[x.pos_n <= 8].groupby("pos_n")["rpr_n"].agg(["mean", "size"])
     print(g.round(2).to_string())
-    print(f"\n  corr(rpr, finishing position) = {x.rpr_n.corr(x.pos_n):+.4f}")
+    print(f"\n  corr(rpr, finishing position), pooled = {x.rpr_n.corr(x.pos_n):+.4f}")
+    # Pooling mixes race standards. Within a race is the relevant comparison.
+    w = x[x.groupby("race_id").rpr_n.transform("size") >= 4]
+    a = w.rpr_n - w.groupby("race_id").rpr_n.transform("mean")
+    b = w.pos_n - w.groupby("race_id").pos_n.transform("mean")
+    k = w.race_id
+    per_race = (a * b).groupby(k).sum() / np.sqrt(
+        (a ** 2).groupby(k).sum() * (b ** 2).groupby(k).sum())
+    print(f"  average within a race (4+ rated)     = {per_race.mean():+.4f}")
     print("  -> rpr is assigned AFTER the race, from the finishing order.")
     print("     It is a description of what happened, not a forecast.")
 
